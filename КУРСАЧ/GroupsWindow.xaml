@@ -1,0 +1,33 @@
+﻿<Window x:Class="КУРСАЧ.GroupsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:КУРСАЧ"
+        mc:Ignorable="d"
+        Title="Группы" Height="400" Width="600"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Форма добавления -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBox Name="NameBox" Width="150" Height="30" Margin="5"/>
+            <ComboBox Name="CuratorCombo" Width="200" Height="30" Margin="5" 
+                      DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+            <Button Content="Добавить" Click="Add_Click" Width="100" Height="30" Background="#4CAF50" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Список групп -->
+        <DataGrid Grid.Row="1" Name="GroupsGrid" AutoGenerateColumns="True"/>
+
+        <!-- Кнопка удаления -->
+        <Button Grid.Row="2" Content="Удалить выбранную" Click="Delete_Click" Width="150" Height="30" 
+                Margin="0,10,0,0" HorizontalAlignment="Right" Background="#F44336" Foreground="White"/>
+    </Grid>
+</Window>
